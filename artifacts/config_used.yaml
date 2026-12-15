@@ -1,0 +1,65 @@
+quality:
+  blur_fail: 6.049398748753716
+  blur_warn: 12.098797497507432
+  dark_fail: 94.15482700686935
+  dark_warn: 140.3696593500342
+  bright_fail: 250.0
+  bright_warn: 240.0
+  contrast_fail: 4.708457762980693
+  contrast_warn: 9.416915525961386
+  glare_fail: 0.13667546590169266
+  glare_warn: 0.01
+  hair_fail: 0.2
+  hair_warn: 0.08
+  border_dark_warn: 0.55
+  score_fail: 45.0
+  score_warn: 70.0
+model:
+  backbone: tf_efficientnet_b3.ns_jft_in1k
+  pretrained: true
+  image_size: 300
+  dropout: 0.3
+train:
+  epochs: 15
+  batch_size: 32
+  lr: 0.0003
+  weight_decay: 0.0001
+  label_smoothing: 0.05
+  num_workers: 4
+  seed: 42
+  imbalance_strategy: weighted_loss
+  early_stopping_patience: 4
+  amp: true
+  hair_removal: false
+lesion:
+  work_width: 256
+  min_area_frac: 0.01
+  max_area_frac: 0.85
+  border_touch_max: 0.2
+  min_contrast: 8.0
+  suspicion_threshold: 0.5
+context:
+  smoothing: 1.0
+  high_risk_ratio: 1.5
+  low_risk_ratio: 0.7
+safety:
+  high_risk_prob: 0.3
+  min_confidence: 0.6
+  max_entropy: 0.6
+  lesion_conflict: 0.7
+  context_conflict_prob: 0.15
+  quality_fail_refer_prob: 0.6
+fusion:
+  enabled: true
+  folds: 5
+  c_grid:
+  - 0.03
+  - 0.1
+  - 0.3
+  - 1.0
+  - 3.0
+  class_weights:
+  - none
+  - balanced
+tta: true
+tta_views: 2

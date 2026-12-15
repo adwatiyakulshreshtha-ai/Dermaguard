@@ -1,0 +1,16 @@
+quality:
+  blur_fail: 6.049398748753716
+  blur_warn: 12.098797497507432
+  dark_fail: 94.15482700686935
+  dark_warn: 140.3696593500342
+  bright_fail: 250.0
+  bright_warn: 240.0
+  contrast_fail: 4.708457762980693
+  contrast_warn: 9.416915525961386
+  glare_fail: 0.13667546590169266
+  glare_warn: 0.01
+  hair_fail: 0.2
+  hair_warn: 0.08
+  border_dark_warn: 0.55
+  score_fail: 45.0
+  score_warn: 70.0

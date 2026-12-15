@@ -1,0 +1,7 @@
+Agent,What is scored,Result
+A1 Image Quality,decides if a photo is usable (no diagnosis),PASS 1257 / WARN 547 / FAIL 138; diagnosis accuracy on PASS 87.4% vs FAIL 73.2%
+A2 Diagnosis,7-class lesion type (image only),accuracy 84.96% · macro-F1 0.751 · balanced acc 0.781 · macro AUC 0.947
+A3 Lesion Analysis,malignant vs benign from shape+colour only,AUC 0.750 · accuracy 68.7% · sensitivity 71.6% · specificity 68.0% · segmented 99.9% of images
+A4 Context,lesion type / malignancy from age+sex+site only,7-class accuracy 69.9% (majority-class baseline 67.0%) · malignancy AUC 0.791
+A5 Safety,catch malignant cases / allow only safe automation,malignant caught (REFER/RE_IMAGE) 89.9% · AUTO_TRIAGE precision 94.8% · flagged 34.2% of all images
+A6 Coordinator,final label + decision (all agents fused),accuracy 85.84% · macro-F1 0.745 · balanced acc 0.729 · AUTO 1278 / REFER 570 / RE_IMAGE 94
