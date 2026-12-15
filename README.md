@@ -2,7 +2,7 @@
 
 **An agentic AI system for skin-lesion triage.** It checks whether a skin photo is usable, measures the lesion and its border, classifies the lesion into one of 7 types, and estimates how likely it is to be malignant. Then it decides whether to **auto-triage**, **refer to a dermatologist**, or **ask for a new image**.
 
-🌐 **Web app: [dermaguard.vercel.app](https://dermaguard.vercel.app/)** · Frontend code: [AartiDevgun/DermaGaurd](https://github.com/AartiDevgun/DermaGaurd)
+🌐 **Web app: [dermaguard.vercel.app](https://dermaguard.vercel.app/)** · Frontend code: [`web/`](web/)
 
 🏆 **Winner: Jaypee Agentic AI 2026** (30–31 October 2026, JIIT Sector 128, Noida). Built by **Team SMARTSCAPE**.
 
@@ -65,7 +65,16 @@ The full report is in [`artifacts/validation_report/report.md`](artifacts/valida
 
 The **[web app](https://dermaguard.vercel.app/)** (Next.js, built by Aarti Devgun) is the user-facing frontend. Its connection to the model API is still in progress, so to run the full six-agent pipeline today, use Colab as shown below.
 
-### Run it yourself (Google Colab, no GPU or training needed)
+### Run the web app locally
+
+```bash
+cd web
+npm install
+npm run dev      # open http://localhost:3000
+```
+Requires Node.js 20.9+. See [`web/README.md`](web/README.md).
+
+### Run the model yourself (Google Colab, no GPU or training needed)
 
 1. Open [Google Colab](https://colab.research.google.com) and create a new notebook.
 2. Drag both zips into the **Files** panel on the left:
@@ -95,6 +104,9 @@ dermaguard predict-test --config configs/default.yaml \
 ## 📁 Repository structure
 
 ```
+├── web/                            # Next.js frontend (deployed on Vercel)
+│   ├── src/                        # pages, components, processing UI
+│   └── docs/                       # project context, workflow, dataset audit, model notes
 ├── m1_effb3/
 │   └── diagnosis_agent.pt          # A2 – trained EfficientNet-B3 weights
 ├── artifacts/
@@ -111,14 +123,15 @@ dermaguard predict-test --config configs/default.yaml \
 
 ## 🛠️ Tech stack
 
-Python · PyTorch · timm (EfficientNet-B3) · OpenCV · scikit-learn · Gradio · Grad-CAM
+**Model:** Python · PyTorch · timm (EfficientNet-B3) · OpenCV · scikit-learn · Gradio · Grad-CAM  
+**Web:** Next.js · React · TypeScript · Vercel
 
 ## 👥 Team SMARTSCAPE
 
 <!-- Add names and GitHub profiles -->
-- Adwatiya Kulshreshtha
+- Adwatiya Kulshreshtha ([@adwatiyakulshreshtha-ai](https://github.com/adwatiyakulshreshtha-ai))
 - Anagh Mishra
-- Aarti Devgun
+- Aarti Devgun ([@AartiDevgun](https://github.com/AartiDevgun)): web frontend
 - Aryan Upadhyay
 - Arnav Aggarwal
 
