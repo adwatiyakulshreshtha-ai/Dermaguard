@@ -139,8 +139,8 @@ For a detailed explanation of each agent, the safety triggers and the decision p
 - Adwatiya Kulshreshtha ([@adwatiyakulshreshtha-ai](https://github.com/adwatiyakulshreshtha-ai))
 - Anagh Mishra
 - Aarti Devgun ([@AartiDevgun](https://github.com/AartiDevgun)): web frontend
-- Aryan Upadhyay
-- Arnav Aggarwal
+- Aryan Upadhyay ([@Aryanu1829](https://github.com/Aryanu1829))
+- Arnav Agrawal
 
 ## 📜 License
 
