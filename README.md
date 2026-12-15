@@ -79,8 +79,8 @@ Requires Node.js 20.9+. See [`web/README.md`](web/README.md).
 This repo contains the code **and** the trained weights, so no training or dataset download is needed. A CPU is fine.
 
 ```bash
-git clone https://github.com/adwatiyakulshreshtha-ai/dermaguard.git
-cd dermaguard
+git clone https://github.com/adwatiyakulshreshtha-ai/Dermaguard.git
+cd Dermaguard
 pip install -e .
 ```
 
