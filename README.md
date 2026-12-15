@@ -82,10 +82,11 @@ Python · PyTorch · timm (EfficientNet-B3) · OpenCV · scikit-learn
 ## 👥 Team SMARTSCAPE
 
 <!-- Add names and GitHub profiles -->
-- Advika Kulshreshtha
-- _Member 2_
-- _Member 3_
-- _Member 4_
+- Adwatiya Kulshreshtha
+- Anagh Mishra
+- Aarti Devgun
+- Aryan Upadhyay
+- Arnav Aggarwal
 
 ## 📜 License
 
