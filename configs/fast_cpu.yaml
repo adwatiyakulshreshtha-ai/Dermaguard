@@ -1,0 +1,9 @@
+# Small, fast setup for laptops without a GPU (expect lower accuracy).
+model:
+  backbone: efficientnet_b0.ra_in1k
+  image_size: 224
+train:
+  epochs: 8
+  batch_size: 32
+  num_workers: 2
+  amp: false

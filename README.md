@@ -4,7 +4,7 @@
 
 🌐 **Web app: [dermaguard.vercel.app](https://dermaguard.vercel.app/)** · Frontend code: [`web/`](web/)
 
-🏆 **Winner: Jaypee Agentic AI 2026** (30–31 October 2026, JIIT Sector 128, Noida). Built by **Team SMARTSCAPE**.
+🏆 **Winner: Jaypee Agentic AI International Summit 2026, Track 2 (Healthcare)** (30–31 October 2026, JIIT Sector 128, Noida). Built by **Team SMARTSCAPE**.
 
 > ⚠️ **Disclaimer:** DermaGuard is a research and hackathon prototype. It is **not a medical device** and must not be used to diagnose anyone. Always consult a qualified dermatologist.
 
@@ -74,51 +74,57 @@ npm run dev      # open http://localhost:3000
 ```
 Requires Node.js 20.9+. See [`web/README.md`](web/README.md).
 
-### Run the model yourself (Google Colab, no GPU or training needed)
+### Run the model yourself
 
-1. Open [Google Colab](https://colab.research.google.com) and create a new notebook.
-2. Drag both zips into the **Files** panel on the left:
-   - `dermaguard_v2.zip`: the DermaGuard code package
-   - `DermaGuard_SMARTSCAPE_models.zip`: the trained models and artifacts (this repo)
-   - *(optional)* a `metadata.csv` with `image_id`, `age`, `sex` and `localization`, so patient details fill in automatically
-3. Paste the whole of [`colab_setup.py`](colab_setup.py) into one cell and press **Shift + Enter**.
+This repo contains the code **and** the trained weights, so no training or dataset download is needed. A CPU is fine.
 
-The script installs DermaGuard and launches a **Gradio web app** with a public link. You can upload one or more skin photos, optionally add age, sex and lesion site, and click **Analyse**. Each result shows the lesion type, the triage decision, the reasons behind it and a Grad-CAM heatmap of where the model looked.
+```bash
+git clone https://github.com/adwatiyakulshreshtha-ai/dermaguard.git
+cd dermaguard
+pip install -e .
+```
 
-**Command line (single image):**
+**Analyse one image** (age, sex and site are optional):
 ```bash
 dermaguard predict --config configs/default.yaml \
-  --config /content/dg_out/quality_calibrated.yaml --config /content/dg_out/speed.yaml \
-  --checkpoint /content/dg_out/m1_effb3/diagnosis_agent.pt --artifacts /content/dg_out/artifacts \
-  --age 45 --sex male --site back  path/to/lesion.jpg
+  --config quality_calibrated.yaml --config speed.yaml \
+  --checkpoint m1_effb3/diagnosis_agent.pt --artifacts artifacts \
+  --gradcam out/ --age 45 --sex male --site back  path/to/lesion.jpg
 ```
 
 **Batch / test set:**
 ```bash
 dermaguard predict-test --config configs/default.yaml \
-  --config /content/dg_out/quality_calibrated.yaml --config /content/dg_out/speed.yaml \
-  --checkpoint /content/dg_out/m1_effb3/diagnosis_agent.pt --artifacts /content/dg_out/artifacts \
-  --images TEST_IMAGES_DIR --csv TEST_METADATA.csv --out /content/dg_out/hidden_test --team SMARTSCAPE
+  --config quality_calibrated.yaml --config speed.yaml \
+  --checkpoint m1_effb3/diagnosis_agent.pt --artifacts artifacts \
+  --images TEST_IMAGES_DIR --csv TEST_METADATA.csv --out out/hidden_test --team SMARTSCAPE
 ```
+
+**Run the tests:** `pip install -e .[dev] && pytest`
+
+**Google Colab:** [`colab_setup.py`](colab_setup.py) installs DermaGuard in a single cell and opens a **Gradio** upload page with a public link. It shows the lesion type, the triage decision, the reasoning and a Grad-CAM heatmap. Instructions are at the top of the file.
+
+For a detailed explanation of each agent, the safety triggers and the decision policy, see **[`docs/PIPELINE.md`](docs/PIPELINE.md)**.
 
 ## 📁 Repository structure
 
 ```
-├── web/                            # Next.js frontend (deployed on Vercel)
-│   ├── src/                        # pages, components, processing UI
-│   └── docs/                       # project context, workflow, dataset audit, model notes
-├── m1_effb3/
-│   └── diagnosis_agent.pt          # A2 – trained EfficientNet-B3 weights
-├── artifacts/
-│   ├── lesion_model.json           # A3 – lesion feature model
-│   ├── context_model.json          # A4 – age/sex/site risk tables
-│   ├── fusion_model.joblib         # A6 – fusion classifier
-│   ├── config_used.yaml            # full config used for the run
-│   └── validation_report/          # report, confusion matrix, demo, per-case outputs
-├── colab_setup.py                  # one-cell Colab setup + Gradio demo app
+├── src/dermaguard/                 # Python package
+│   ├── agents/                     # quality, diagnosis, lesion, context, safety, coordinator
+│   ├── pipeline.py · fusion.py     # agent orchestration and evidence fusion
+│   ├── train.py · evaluate.py      # training and validation report
+│   └── cli.py                      # `dermaguard` command
+├── configs/                        # default.yaml, fast_cpu.yaml
+├── scripts/                        # level-1 / level-2 / hidden-test run scripts
+├── tests/                          # agent unit tests
+├── m1_effb3/diagnosis_agent.pt     # A2 – trained EfficientNet-B3 weights
+├── artifacts/                      # A3 lesion model, A4 context model, A6 fusion model, validation report
 ├── quality_calibrated.yaml         # A1 – calibrated quality thresholds
 ├── speed.yaml                      # fast mode (fewer TTA views)
-└── per_agent_scores.csv            # performance of each agent
+├── per_agent_scores.csv            # performance of each agent
+├── colab_setup.py                  # one-cell Colab setup + Gradio demo
+├── docs/PIPELINE.md                # full technical write-up of the agents
+└── web/                            # Next.js frontend (deployed on Vercel)
 ```
 
 ## 🛠️ Tech stack

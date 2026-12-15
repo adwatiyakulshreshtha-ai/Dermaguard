@@ -1,0 +1,66 @@
+# Agentic DermaGuard — default configuration.
+# Any key can be overridden; unknown keys raise an error.
+
+model:
+  backbone: tf_efficientnet_b3.ns_jft_in1k   # strong + fast; try convnext_tiny.fb_in22k for more accuracy
+  pretrained: true
+  image_size: 300
+  dropout: 0.3
+
+train:
+  epochs: 15
+  batch_size: 32
+  lr: 0.0003
+  weight_decay: 0.0001
+  label_smoothing: 0.05
+  num_workers: 4
+  seed: 42
+  imbalance_strategy: weighted_loss   # weighted_loss | weighted_sampler | none
+  early_stopping_patience: 4
+  amp: true
+  hair_removal: false                 # inpaint hair before diagnosis (train + inference)
+
+tta: true        # test-time augmentation
+tta_views: 8     # flips + 90° rotations
+
+lesion:          # A3 Lesion Analysis Agent
+  suspicion_threshold: 0.50
+  min_area_frac: 0.01
+  max_area_frac: 0.85
+  border_touch_max: 0.20
+  min_contrast: 8.0
+
+context:         # A4 Reasoning / Context Agent
+  high_risk_ratio: 1.5
+  low_risk_ratio: 0.7
+
+safety:          # A5 Safety Agent
+  high_risk_prob: 0.30          # P(mel)+P(bcc)+P(akiec) that vetoes AUTO_TRIAGE
+  min_confidence: 0.60
+  max_entropy: 0.60
+  lesion_conflict: 0.70
+  context_conflict_prob: 0.15
+  quality_fail_refer_prob: 0.60
+
+fusion:          # A6 evidence fusion (stacked logistic regression)
+  enabled: true
+  folds: 5
+
+# Quality thresholds: run `dermaguard calibrate-quality` to derive these from
+# the training set and pass the resulting file with --config.
+quality:
+  blur_fail: 5.0
+  blur_warn: 10.0
+  dark_fail: 40.0
+  dark_warn: 70.0
+  bright_fail: 245.0
+  bright_warn: 228.0
+  contrast_fail: 6.0
+  contrast_warn: 12.0
+  glare_fail: 0.08
+  glare_warn: 0.03
+  hair_fail: 0.12
+  hair_warn: 0.05
+  border_dark_warn: 0.55
+  score_fail: 45.0
+  score_warn: 70.0
