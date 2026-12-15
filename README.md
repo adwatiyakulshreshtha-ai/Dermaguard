@@ -113,7 +113,8 @@ For a detailed explanation of each agent, the safety triggers and the decision p
 │   ├── agents/                     # quality, diagnosis, lesion, context, safety, coordinator
 │   ├── pipeline.py · fusion.py     # agent orchestration and evidence fusion
 │   ├── train.py · evaluate.py      # training and validation report
-│   └── cli.py                      # `dermaguard` command
+│   ├── cli.py                      # `dermaguard` command
+│   └── panel.py                    # HTML result card for the Gradio demo
 ├── configs/                        # default.yaml, fast_cpu.yaml
 ├── scripts/                        # level-1 / level-2 / hidden-test run scripts
 ├── tests/                          # agent unit tests
