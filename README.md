@@ -2,7 +2,7 @@
 
 **An agentic AI system for skin-lesion triage.** It checks whether a skin photo is usable, measures the lesion and its border, classifies the lesion into one of 7 types, and estimates how likely it is to be malignant. Then it decides whether to **auto-triage**, **refer to a dermatologist**, or **ask for a new image**.
 
-🌐 **Live demo: [dermaguard.vercel.app](https://dermaguard.vercel.app/)** (upload a JPEG, PNG, WebP or AVIF skin photo, up to 25 MB)
+🌐 **Web app: [dermaguard.vercel.app](https://dermaguard.vercel.app/)** · Frontend code: [AartiDevgun/DermaGaurd](https://github.com/AartiDevgun/DermaGaurd)
 
 🏆 **Winner: Jaypee Agentic AI 2026** (30–31 October 2026, JIIT Sector 128, Noida). Built by **Team SMARTSCAPE**.
 
@@ -63,7 +63,7 @@ The full report is in [`artifacts/validation_report/report.md`](artifacts/valida
 
 ## 🚀 Try it
 
-The quickest way is the **[live web app](https://dermaguard.vercel.app/)**. No setup needed.
+The **[web app](https://dermaguard.vercel.app/)** (Next.js, built by Aarti Devgun) is the user-facing frontend. Its connection to the model API is still in progress, so to run the full six-agent pipeline today, use Colab as shown below.
 
 ### Run it yourself (Google Colab, no GPU or training needed)
 
